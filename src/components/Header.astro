@@ -1,0 +1,31 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+---
+
+<header class="pt-8 pb-6">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="flex items-start justify-between gap-6">
+      <a href="#" class="group">
+        <div class="display text-[28px] sm:text-[32px] leading-none">
+          {business.shortName ?? business.name}
+        </div>
+        <div class="eyebrow mt-1">Est. {business.established} · Westport, CT</div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-[color:var(--color-ink-soft)]">
+        <a href="#practice" class="hover:text-[color:var(--color-accent)]">The practice</a>
+        <a href="#team" class="hover:text-[color:var(--color-accent)]">Team</a>
+        <a href="#services" class="hover:text-[color:var(--color-accent)]">Services</a>
+        <a href="#contact" class="hover:text-[color:var(--color-accent)]">Visit</a>
+      </nav>
+
+      <a
+        href={`tel:${business.phoneRaw}`}
+        class="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-[color:var(--color-accent)] border-b border-[color:var(--color-accent)] pb-0.5 hover:opacity-80"
+      >
+        {business.phone}
+      </a>
+    </div>
+  </div>
+</header>

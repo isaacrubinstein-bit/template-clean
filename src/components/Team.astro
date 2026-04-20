@@ -1,0 +1,28 @@
+---
+import { siteConfig } from "../config/site";
+const { team } = siteConfig;
+if (!team) return null;
+---
+
+<section id="team" class="py-20 lg:py-28 border-t border-[color:var(--color-ink)]/10">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="eyebrow mb-5">The team</div>
+    <h2 class="display text-[36px] sm:text-[44px] lg:text-[52px] leading-[1.02] tracking-tight mb-14 max-w-[18ch]">
+      You'll see the same two faces, every visit.
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+      {team.map((member) => (
+        <article class="border-t border-[color:var(--color-ink)] pt-6">
+          <div class="eyebrow mb-3">{member.role}</div>
+          <h3 class="display text-[30px] lg:text-[34px] leading-tight mb-4">
+            {member.name}
+          </h3>
+          <p class="text-[15.5px] leading-[1.75] text-[color:var(--color-ink-soft)] max-w-prose">
+            {member.bio}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

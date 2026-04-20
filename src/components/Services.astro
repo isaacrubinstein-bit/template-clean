@@ -1,0 +1,41 @@
+---
+import { siteConfig } from "../config/site";
+const { services } = siteConfig;
+---
+
+<section id="services" class="py-20 lg:py-28 bg-[color:var(--color-paper-soft)]">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-12 gap-6 lg:gap-12 mb-14">
+      <div class="col-span-12 md:col-span-5">
+        <div class="eyebrow mb-5">What we do</div>
+        <h2 class="display text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.02] tracking-tight max-w-[14ch]">
+          A full general practice. Nothing oversold.
+        </h2>
+      </div>
+
+      <p class="col-span-12 md:col-span-7 md:pt-4 text-[16px] leading-[1.7] text-[color:var(--color-ink-soft)]">
+        Our patient panel is capped so we can offer the full range of general dentistry without rushing. If a specialist is the right answer, we'll tell you, and we'll send you to one we trust — often across the street.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[color:var(--color-ink)]/12 border-t border-[color:var(--color-ink)]/12">
+      {services.map((service, i) => (
+        <article class={`py-10 ${i % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} ${i >= 2 ? 'md:border-t md:border-[color:var(--color-ink)]/12' : ''}`}>
+          <div class="flex items-start gap-6">
+            <span class="display text-[28px] leading-none text-[color:var(--color-accent-soft)] tabular-nums mt-1 shrink-0">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3 class="display text-[24px] lg:text-[28px] leading-tight mb-3">
+                {service.title}
+              </h3>
+              <p class="text-[15.5px] leading-[1.7] text-[color:var(--color-ink-soft)]">
+                {service.description}
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

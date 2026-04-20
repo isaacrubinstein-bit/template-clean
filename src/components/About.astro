@@ -1,0 +1,31 @@
+---
+import { siteConfig } from "../config/site";
+const { about } = siteConfig;
+---
+
+<section id="practice" class="py-20 lg:py-32">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-12 gap-6 lg:gap-12">
+      <aside class="col-span-12 md:col-span-4">
+        <div class="eyebrow mb-5">{about.eyebrow}</div>
+        <h2 class="display text-[36px] sm:text-[44px] lg:text-[52px] leading-[1.02] tracking-tight mb-12 max-w-[14ch]">
+          {about.headline}
+        </h2>
+
+        {about.pullQuote && (
+          <figure class="border-l-2 border-[color:var(--color-accent)] pl-5 py-2 max-w-sm">
+            <blockquote class="display italic text-[22px] leading-snug text-[color:var(--color-ink)]">
+              "{about.pullQuote}"
+            </blockquote>
+          </figure>
+        )}
+      </aside>
+
+      <div class="col-span-12 md:col-span-7 md:col-start-6 space-y-5 text-[16px] leading-[1.75] text-[color:var(--color-ink-soft)]">
+        {about.body.map((p, i) => (
+          <p class={i === 0 ? "text-[17px]" : ""}>{p}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

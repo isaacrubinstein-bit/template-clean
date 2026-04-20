@@ -1,0 +1,19 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+const year = new Date().getFullYear();
+---
+
+<footer class="pt-14 pb-10 border-t border-[color:var(--color-ink)]/15">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <div class="display text-[28px] leading-none">{business.shortName ?? business.name}</div>
+        <div class="eyebrow mt-2">{business.address.city}, {business.address.state} — Est. {business.established}</div>
+      </div>
+      <div class="text-[13px] text-[color:var(--color-ink-mute)]">
+        © {year} {business.name}. All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>

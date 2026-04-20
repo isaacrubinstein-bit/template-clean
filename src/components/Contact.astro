@@ -1,0 +1,121 @@
+---
+import { siteConfig } from "../config/site";
+const { business } = siteConfig;
+---
+
+<section id="contact" class="py-20 lg:py-28">
+  <div class="max-w-[1120px] mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-12 gap-8 lg:gap-16">
+      <div class="col-span-12 md:col-span-5">
+        <div class="eyebrow mb-5">Visit</div>
+        <h2 class="display text-[36px] sm:text-[44px] lg:text-[52px] leading-[1.02] tracking-tight mb-10 max-w-[14ch]">
+          We'll save you the next hour.
+        </h2>
+
+        <p class="text-[16px] leading-[1.7] text-[color:var(--color-ink-soft)] mb-10 max-w-md">
+          New patients welcome, pending panel availability. Fill out the form below or call the office — Kathleen answers the phone from 8 to 5.
+        </p>
+
+        <dl class="space-y-5 text-[15px]">
+          <div class="border-t border-[color:var(--color-ink)]/15 pt-4 flex justify-between items-baseline gap-4">
+            <dt class="eyebrow">Call</dt>
+            <dd><a href={`tel:${business.phoneRaw}`} class="font-medium border-b border-[color:var(--color-ink)]/25 hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]">{business.phone}</a></dd>
+          </div>
+          <div class="border-t border-[color:var(--color-ink)]/15 pt-4 flex justify-between items-baseline gap-4">
+            <dt class="eyebrow">Write</dt>
+            <dd><a href={`mailto:${business.email}`} class="font-medium border-b border-[color:var(--color-ink)]/25 hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]">{business.email}</a></dd>
+          </div>
+          <div class="border-t border-[color:var(--color-ink)]/15 pt-4">
+            <dt class="eyebrow mb-2">Office</dt>
+            <dd class="text-[color:var(--color-ink-soft)]">
+              {business.address.street}<br />
+              {business.address.city}, {business.address.state} {business.address.zip}
+            </dd>
+          </div>
+          <div class="border-t border-[color:var(--color-ink)]/15 pt-4">
+            <dt class="eyebrow mb-3">Hours</dt>
+            <dd class="space-y-1.5">
+              {business.hours.map((h) => (
+                <div class="flex justify-between text-[14px] tabular-nums text-[color:var(--color-ink-soft)]">
+                  <span>{h.day}</span>
+                  <span>{h.hours}</span>
+                </div>
+              ))}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <form
+        class="col-span-12 md:col-span-7 md:col-start-7"
+        action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+        method="POST"
+      >
+        <div class="border-t border-[color:var(--color-ink)] pt-10">
+          <div class="eyebrow mb-10">Appointment request</div>
+
+          <div class="space-y-8">
+            <label class="block border-b border-[color:var(--color-ink)]/15 pb-3">
+              <span class="eyebrow block mb-2">Full name</span>
+              <input
+                name="name"
+                type="text"
+                required
+                class="w-full bg-transparent border-0 focus:outline-none text-[17px] font-medium text-[color:var(--color-ink)]"
+              />
+            </label>
+
+            <div class="grid grid-cols-2 gap-8">
+              <label class="block border-b border-[color:var(--color-ink)]/15 pb-3">
+                <span class="eyebrow block mb-2">Phone</span>
+                <input
+                  name="phone"
+                  type="tel"
+                  required
+                  class="w-full bg-transparent border-0 focus:outline-none text-[17px] font-medium text-[color:var(--color-ink)]"
+                />
+              </label>
+              <label class="block border-b border-[color:var(--color-ink)]/15 pb-3">
+                <span class="eyebrow block mb-2">Email</span>
+                <input
+                  name="email"
+                  type="email"
+                  class="w-full bg-transparent border-0 focus:outline-none text-[17px] font-medium text-[color:var(--color-ink)]"
+                />
+              </label>
+            </div>
+
+            <label class="block border-b border-[color:var(--color-ink)]/15 pb-3">
+              <span class="eyebrow block mb-2">New patient? / Returning?</span>
+              <select
+                name="status"
+                class="w-full bg-transparent border-0 focus:outline-none text-[17px] font-medium text-[color:var(--color-ink)]"
+              >
+                <option>New patient</option>
+                <option>Returning patient</option>
+                <option>Referred by a current patient</option>
+              </select>
+            </label>
+
+            <label class="block border-b border-[color:var(--color-ink)]/15 pb-3">
+              <span class="eyebrow block mb-2">Anything we should know</span>
+              <textarea
+                name="message"
+                rows="3"
+                class="w-full bg-transparent border-0 focus:outline-none text-[16px] font-medium text-[color:var(--color-ink)] resize-none leading-relaxed"
+              ></textarea>
+            </label>
+
+            <button
+              type="submit"
+              class="inline-flex items-center justify-between gap-4 px-6 py-3.5 bg-[color:var(--color-accent)] text-[color:var(--color-paper)] hover:bg-[color:var(--color-ink)] transition-colors rounded-full"
+            >
+              <span class="font-medium">Send request</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
